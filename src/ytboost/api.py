@@ -14,7 +14,7 @@ from .cookie_tool import parse_header
 from .cookies import Account, CookiePool
 from .logging_setup import configure_logging
 from .models import BoostRequest, RunReport
-from .orchestrator import Orchestrator
+from .engines.orchestrator import Orchestrator
 from .proxy_pool import ProxyPool
 
 configure_logging()

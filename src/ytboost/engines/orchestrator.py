@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import logging
 
-from .cookies import CookiePool
-from .engines import ENGINES
-from .models import BoostRequest, EngineKind, RunReport
-from .proxy_pool import ProxyPool
-from .targets import extract_video_id
+from ..cookies import CookiePool
+from ..models import BoostRequest, EngineKind, RunReport
+from ..proxy_pool import ProxyPool
+from ..targets import extract_video_id
+from . import ENGINES
 
 log = logging.getLogger("ytboost.orchestrator")
 _AUTH_KEYS = ("SID", "SAPISID", "__Secure-3PSID")
@@ -40,7 +40,7 @@ class Orchestrator:
 
         engine = ENGINES[req.engine.value](self.proxies, self.cookies)
         if req.min_watch_seconds is not None or req.max_watch_seconds is not None:
-            from . import config
+            from .. import config
             if req.min_watch_seconds is not None:
                 config.settings.view_min_watch_seconds = req.min_watch_seconds
             if req.max_watch_seconds is not None:
@@ -54,5 +54,5 @@ class Orchestrator:
                          failed=len(results) - succeeded, results=results)
 
 def config_default_workers() -> int:
-    from .config import settings
+    from ..config import settings
     return settings.default_workers
